@@ -1,3 +1,4 @@
+
 // === LEVELS DEFINITIONS ===
 // TODOs 7, 11, and 12 will require changes to this section
 const LEVELS = [
@@ -7,7 +8,7 @@ const LEVELS = [
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
       { type: "enemy", kind: "bug", x: 1600, y: groundY },
-      { type: "powerup", kind: "healthUp", x: 1600, y: groundY - 50 },
+      { type: "powerup", kind: "healthUp", x: 2600, y: groundY - 100 },
       {
         type: "platform",
         kind: "basicPlatform",
@@ -36,10 +37,10 @@ const LEVELS = [
   },
   {
     name: "Level 2",
-    speed: 3,
+    speed: 2,
     gameObjects: [
-      { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
-      { type: "enemy", kind: "bug", x: 1600, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 700, y: groundY, },
+      { type: "enemy", kind: "bug", x: 3000, y: groundY },
       { type: "powerup", kind: "healthUp", x: 1600, y: groundY - 50 },
       {
         type: "platform",
@@ -110,7 +111,7 @@ const DEFAULT_VALUES = {
       projectileHealthChange: 0,
       projectileScoreChange: 50,
       hp: 3,
-      collect: false,
+      collect: true,
     },
   },
   powerup: {
