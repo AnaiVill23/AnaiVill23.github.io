@@ -76,26 +76,21 @@ obj.x += obj.speedX - currentLevel.speed;
 function handleProjectileCollisions() {
 // TODO 8: Handle collisions between projectiles and enemies
 
-var enemies = filterObjects("enemy");
+for (var i = 0; i < gameObjects.length; i++) {
+var currentObject = gameObjects[i];
 
-for (var i = 0; i < projectiles.length; i++) {
-var projectile = projectiles[i];
-
-if (projectile.toRemove) {
+if (currentObject.toRemove) {
 continue;
 }
 
-for (var j = 0; j < enemies.length; j++) {
-var enemy = enemies[j];
+for (var j = 0; j < projectiles.length; j++) {
+var currentProjectile = projectiles[j];
 
-if (enemy.toRemove) {
-continue;
-}
-
-if (isCollidingWithProjectile(enemy, projectile)) {
-var enemyIndex = gameObjects.indexOf(enemy);
-
-handleProjectileObjectCollision(i, enemyIndex);
+if (
+!currentProjectile.toRemove &&
+isCollidingWithProjectile(currentObject, currentProjectile)
+) {
+handleProjectileObjectCollision(j, i);
 break;
 }
 }
@@ -106,17 +101,17 @@ function handleHallebotGenericCollisions() {
 // TODO 9: Handle collisions between Hallebot and game objects
 
 for (var i = 0; i < gameObjects.length; i++) {
-var gameObject = gameObjects[i];
+var currentObject = gameObjects[i];
 
 if (
-gameObject.type === "platform" ||
-gameObject.type === "goal" ||
-gameObject.toRemove
+currentObject.type === "platform" ||
+currentObject.type === "goal" ||
+currentObject.toRemove
 ) {
 continue;
 }
 
-if (isGenericCollision(gameObject)) {
+if (isGenericCollision(currentObject)) {
 handleHallebotGenericCollision(i);
 
 if (health <= 0) {
@@ -134,13 +129,14 @@ function triggerLevelTransition() {
 score += DEFAULT_VALUES.goal.flag.contactScoreChange;
 
 projectiles = [];
+gameObjects = [];
 
 currentLevelIndex++;
 
-if (currentLevelIndex < LEVELS.length) {
+if (currentLevelIndex >= LEVELS.length) {
+player.winConditionMet = true;
+} else {
 currentLevel = LEVELS[currentLevelIndex];
 generateLevel();
-} else {
-player.winConditionMet = true;
 }
 }
