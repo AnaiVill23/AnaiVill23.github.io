@@ -503,7 +503,7 @@ function animate() {
       currentAnimationType === animationTypes.duck
     )
   ) {
-    frameIndex = frameIndex + 15 / frameRate;
+    frameIndex = frameIndex + 18 / frameRate;
     if (duckTimer > 0) {
       duckTimer -= 0.25;
     }

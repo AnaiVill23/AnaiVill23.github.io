@@ -4,7 +4,7 @@
 const LEVELS = [
 {
 name: "Level 1",
-speed: 2,
+speed: 3,
 gameObjects: [
 { type: "platform", kind: "basicPlatform", x: 600, y: groundY - 30, speedY: 0.5, minY: groundY - 50, maxY: groundY - 10 },
 { type: "obstacle", kind: "spikes", x: 950, y: 320, speedY: 1, minY: 280, maxY: 350 },
@@ -25,7 +25,7 @@ gameObjects: [
 
 {
 name: "Level 2",
-speed: 3,
+speed: 4,
 gameObjects: [
 // Obstacles
 { type: "obstacle", kind: "spikes", x: 700, y: groundY, speedY: 1, minY: groundY - 70, maxY: groundY },
@@ -53,7 +53,7 @@ gameObjects: [
 
 {
 name: "Level 3: Final Challenge",
-speed: 4,
+speed: 5,
 gameObjects: [
 { type: "platform", kind: "basicPlatform", x: 800, y: groundY - 80, speedY: 0.5, minY: groundY - 100, maxY: groundY - 60 },
 { type: "obstacle", kind: "spikes", x: 1200, y: groundY, speedY: 1, minY: groundY - 70, maxY: groundY },
