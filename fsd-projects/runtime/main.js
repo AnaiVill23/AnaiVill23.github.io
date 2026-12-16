@@ -62,6 +62,7 @@ $(function () {
 
   function update() {
     // Update player position and physics
+    depleteFuel();
     moveScenery(); // Move background scenery
     updateAllObjects(); // Update all game objects (enemies, obstacles, powerups, etc.)
     updateProjectiles(); // Move projectiles
@@ -696,7 +697,7 @@ function drawHUD() {
   ctx.fillStyle = HUD_SETTINGS.textColor;
   ctx.font = HUD_SETTINGS.textFont;
   ctx.fillText(
-    `${health.toFixed(2)}`,
+    `Fuel: ${health.toFixed(2)}`,
     healthBarX + 5,
     healthBarY + healthBarHeight - 5
   );

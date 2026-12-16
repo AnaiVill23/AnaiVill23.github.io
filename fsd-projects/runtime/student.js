@@ -73,7 +73,12 @@ var obj = objectList[i];
 
 obj.x += obj.speedX - currentLevel.speed;
 
-if (obj.type === "obstacle" && obj.speedY && obj.minY && obj.maxY) {
+if (
+typeof obj.speedY === "number" &&
+obj.speedY !== 0 &&
+typeof obj.minY === "number" &&
+typeof obj.maxY === "number"
+) {
 if (obj.directionY === undefined) {
 obj.directionY = 1;
 }
@@ -88,6 +93,16 @@ obj.y = obj.maxY;
 obj.directionY = -1;
 }
 }
+}
+}
+
+function depleteFuel() {
+health = Math.max(0, health - 0.01 * (currentLevelIndex + 1));
+
+if (health === 0 && currentAnimationType !== animationTypes.frontDeath) {
+currentAnimationType = animationTypes.frontDeath;
+frameIndex = 0;
+player.speedY = 0;
 }
 }
 
@@ -136,7 +151,7 @@ continue;
 if (isGenericCollision(currentObject)) {
 handleHallebotGenericCollision(i);
 
-if (health <= 0) {
+if (health <= 0 && currentAnimationType !== animationTypes.frontDeath) {
 currentAnimationType = animationTypes.frontDeath;
 frameIndex = 0;
 player.speedY = 0;
