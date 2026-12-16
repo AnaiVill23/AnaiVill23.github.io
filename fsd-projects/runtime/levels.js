@@ -7,7 +7,7 @@ name: "Level 1",
 speed: 2,
 gameObjects: [
 { type: "platform", kind: "basicPlatform", x: 600, y: groundY - 60 },
-{ type: "obstacle", kind: "spikes", x: 950, y: groundY },
+{ type: "obstacle", kind: "spikes", x: 950, y: 320, speedY: 1, minY: 280, maxY: 350 },
 { type: "enemy", kind: "bug", x: 1400, y: groundY },
 { type: "powerup", kind: "healthUp", x: 1800, y: groundY - 120 },
 { type: "platform", kind: "basicPlatform", x: 2050, y: groundY - 90 },

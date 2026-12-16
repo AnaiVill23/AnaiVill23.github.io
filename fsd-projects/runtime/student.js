@@ -1,3 +1,6 @@
+var currentLevelIndex = 0;
+var currentLevel = LEVELS[currentLevelIndex];
+
 function moveScenery() {
 // TODO 2: Move background scenery based on current level speed
 
@@ -25,28 +28,27 @@ lampInstance.x = scenery.lamp.loopWidth;
 function generateLevel() {
 // TODO 3: Generate the current level's game objects
 
-for (var i = 0; i < currentLevel.gameObjects.length; i++) {
-var currentObject = currentLevel.gameObjects[i];
+  for (var i = 0; i < currentLevel.gameObjects.length; i++) {
+    var currentObject = currentLevel.gameObjects[i];
 
-create(currentObject);
-console.log(currentObject.type, currentObject.kind);
-}
+    create(currentObject);
+  }
 }
 
 function create(obj) {
 // TODO 4: Create a game object based on its type and kind
 
-if (obj.type === "obstacle") {
-makeObstacle(obj);
-} else if (obj.type === "enemy") {
-makeEnemy(obj);
-} else if (obj.type === "powerup") {
-makePowerup(obj);
-} else if (obj.type === "goal") {
-makeGoal(obj);
-} else if (obj.type === "platform") {
-makePlatform(obj);
-}
+  if (obj.type === "obstacle") {
+    makeObstacle(obj);
+  } else if (obj.type === "enemy") {
+    makeEnemy(obj);
+  } else if (obj.type === "powerup") {
+    makePowerup(obj);
+  } else if (obj.type === "goal") {
+    makeGoal(obj);
+  } else if (obj.type === "platform") {
+    makePlatform(obj);
+  }
 }
 
 function filterObjects(type) {
@@ -70,6 +72,22 @@ for (var i = 0; i < objectList.length; i++) {
 var obj = objectList[i];
 
 obj.x += obj.speedX - currentLevel.speed;
+
+if (obj.type === "obstacle" && obj.speedY && obj.minY && obj.maxY) {
+if (obj.directionY === undefined) {
+obj.directionY = 1;
+}
+
+obj.y += obj.speedY * obj.directionY;
+
+if (obj.y <= obj.minY) {
+obj.y = obj.minY;
+obj.directionY = 1;
+} else if (obj.y >= obj.maxY) {
+obj.y = obj.maxY;
+obj.directionY = -1;
+}
+}
 }
 }
 
@@ -103,11 +121,15 @@ function handleHallebotGenericCollisions() {
 for (var i = 0; i < gameObjects.length; i++) {
 var currentObject = gameObjects[i];
 
-if (
-currentObject.type === "platform" ||
-currentObject.type === "goal" ||
-currentObject.toRemove
-) {
+if (currentObject.type === "platform") {
+continue;
+}
+
+if (currentObject.type === "goal") {
+continue;
+}
+
+if (currentObject.toRemove) {
 continue;
 }
 
