@@ -1,9 +1,9 @@
 // === STUDENT SETTINGS ===
 // You can change these colors:
 const THEME = {
-  upperBackground: "skyblue",
-  ground: "lightgrey",
-  lowerBackground: "lightgreen",
+  upperBackground: "#42b7d4",
+  ground: "#d8c17a",
+  lowerBackground: "#0b4961",
 };
 
 // These control the ground position and height:
@@ -43,10 +43,10 @@ const DEFAULT_VALUES = {
   obstacle: {
     spikes: {
       imageUrl: "images/interactable/spikes.png",
-      width: 48,
-      height: 48,
-      hitWidth: 48,
-      hitHeight: 48,
+      width: 36,
+      height: 36,
+      hitWidth: 36,
+      hitHeight: 36,
       speedX: 0,
       speedY: 0,
       minY: 0,
@@ -62,10 +62,10 @@ const DEFAULT_VALUES = {
   enemy: {
     bug: {
       imageUrl: "images/interactable/bug.png",
-      width: 145,
-      height: 128,
-      hitWidth: 120,
-      hitHeight: 100,
+      width: 65,
+      height: 57,
+      hitWidth: 54,
+      hitHeight: 48,
       speedX: 0,
       speedY: 0,
       minY: 0,
@@ -81,10 +81,10 @@ const DEFAULT_VALUES = {
   powerup: {
     healthUp: {
       imageUrl: "images/interactable/healthUp.png",
-      width: 32,
-      height: 32,
-      hitWidth: 32,
-      hitHeight: 32,
+      width: 36,
+      height: 36,
+      hitWidth: 36,
+      hitHeight: 36,
       speedX: 0,
       speedY: 0,
       minY: 0,
@@ -100,10 +100,10 @@ const DEFAULT_VALUES = {
   goal: {
     flag: {
       imageUrl: "images/interactable/flag.png",
-      width: 145,
-      height: 200,
-      hitWidth: 145,
-      hitHeight: 200,
+      width: 109,
+      height: 150,
+      hitWidth: 109,
+      hitHeight: 150,
       speedX: 0,
       speedY: 0,
       minY: 0,
@@ -119,10 +119,10 @@ const DEFAULT_VALUES = {
   platform: {
     basicPlatform: {
       imageUrl: "images/interactable/basicPlatform.png",
-      width: 200,
-      height: 50,
-      hitWidth: 200,
-      hitHeight: 50,
+      width: 150,
+      height: 38,
+      hitWidth: 150,
+      hitHeight: 38,
       speedX: 0,
       speedY: 0,
       minY: 0,

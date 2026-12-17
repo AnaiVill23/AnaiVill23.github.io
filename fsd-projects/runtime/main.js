@@ -283,14 +283,98 @@ function drawBackground() {
   const w = canvas.width;
   const h = canvas.height;
 
-  ctx.fillStyle = THEME.upperBackground;
+  const oceanGradient = ctx.createLinearGradient(0, 0, 0, groundY);
+  oceanGradient.addColorStop(0, THEME.upperBackground);
+  oceanGradient.addColorStop(1, "#0b557a");
+  ctx.fillStyle = oceanGradient;
   ctx.fillRect(0, 0, w, groundY);
 
+  const bubbles = [
+    { x: w * 0.12, y: groundY * 0.32, size: 9 },
+    { x: w * 0.24, y: groundY * 0.68, size: 5 },
+    { x: w * 0.43, y: groundY * 0.25, size: 7 },
+    { x: w * 0.61, y: groundY * 0.52, size: 10 },
+    { x: w * 0.83, y: groundY * 0.35, size: 6 },
+    { x: w * 0.92, y: groundY * 0.75, size: 8 },
+  ];
+  ctx.strokeStyle = "rgba(220, 250, 255, 0.75)";
+  ctx.fillStyle = "rgba(180, 240, 255, 0.12)";
+  bubbles.forEach(({ x, y, size }) => {
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+    ctx.beginPath();
+    ctx.arc(x - size * 0.3, y - size * 0.3, size * 0.18, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(180, 240, 255, 0.12)";
+  });
+
   ctx.fillStyle = THEME.ground;
-  ctx.fillRect(0, groundY, w, groundY + groundHeight);
+  ctx.fillRect(0, groundY, w, groundHeight);
+  ctx.fillStyle = "#b99e5e";
+  for (let grain = 0; grain < w; grain += 23) {
+    const grainY = groundY + 4 + ((grain * 7) % (groundHeight - 8));
+    ctx.fillRect(grain, grainY, 3, 2);
+  }
 
   ctx.fillStyle = THEME.lowerBackground;
   ctx.fillRect(0, groundY + groundHeight, w, h);
+
+  drawFish(w * 0.31, groundY * 0.43, 0.8, "#ffd166");
+  drawFish(w * 0.68, groundY * 0.68, 0.58, "#ff8c69");
+  drawSeaweed(w, h);
+}
+
+function drawFish(x, y, size, color) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 22 * size, 13 * size, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-18 * size, 0);
+  ctx.lineTo(-32 * size, -11 * size);
+  ctx.lineTo(-32 * size, 11 * size);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#173b50";
+  ctx.beginPath();
+  ctx.arc(12 * size, -2 * size, 2 * size, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawSeaweed(w, h) {
+  const lowerAreaTop = groundY + groundHeight;
+  const lowerAreaHeight = h - lowerAreaTop;
+  const seaweedColors = ["#40b88b", "#69c98b", "#258f81"];
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, lowerAreaTop, w, lowerAreaHeight);
+  ctx.clip();
+  ctx.lineWidth = 7;
+  ctx.lineCap = "round";
+  for (let plant = 0; plant < 10; plant++) {
+    const x = (plant * w) / 9;
+    const height = 90 + ((plant * 47) % 120);
+    ctx.strokeStyle = seaweedColors[plant % seaweedColors.length];
+    ctx.beginPath();
+    ctx.moveTo(x, h + 8);
+    ctx.bezierCurveTo(x - 24, h - height * 0.35, x + 24, h - height * 0.65, x, h - height);
+    ctx.stroke();
+    for (let branch = 1; branch <= 3; branch++) {
+      const branchY = h - (height * branch) / 4;
+      ctx.beginPath();
+      ctx.moveTo(x, branchY);
+      ctx.quadraticCurveTo(x + 18, branchY - 13, x + 27, branchY - 28);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
 }
 
 function drawScenery() {
