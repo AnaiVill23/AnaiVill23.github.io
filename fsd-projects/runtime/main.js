@@ -536,8 +536,6 @@ function keyboardControlActions() {
     createProjectile();
   }
 }
-
-// I apologize for the spaghetti; this is largely imported from platformer.js and I don't feel like refactoring the entire thing
 function changeAnimationType() {
   player.hitBoxHeight = 105 * playerScale; // reset hitbox height in case we were ducking before
   if (currentAnimationType === animationTypes.frontDeath) {
